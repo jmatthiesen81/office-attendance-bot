@@ -1,0 +1,1 @@
+Slack bot for weekly office attendance: polls, one live summary, reminders, optional web statistics

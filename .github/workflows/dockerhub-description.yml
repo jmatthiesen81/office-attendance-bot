@@ -1,0 +1,48 @@
+# Publishes the Docker Hub description of netinventors/office-attendance-bot
+# from .github/dockerhub/ (README.md = full description, short-description.txt
+# = short description, max. 100 bytes).
+#
+# Needs the repository secrets DOCKERHUB_USERNAME and DOCKERHUB_TOKEN. Unlike
+# pushing images, updating the description needs a token with the scope
+# read/write/delete and a user with admin rights on the repository.
+name: dockerhub-description
+
+on:
+  push:
+    branches: [canon]
+    paths:
+      - .github/dockerhub/**
+      - .github/workflows/dockerhub-description.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  description:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Short description
+        id: short
+        run: |
+          value="$(tr -d '\n' < .github/dockerhub/short-description.txt)"
+          if [ "${#value}" -gt 100 ]; then
+            echo "::error::short-description.txt has ${#value} characters, Docker Hub allows 100."
+            exit 1
+          fi
+          echo "value=$value" >> "$GITHUB_OUTPUT"
+
+      # The leading HTML comment of the template is for maintainers only.
+      - name: Description
+        run: sed '1,/^-->$/d' .github/dockerhub/README.md | sed '/./,$!d' > "$RUNNER_TEMP/dockerhub-readme.md"
+
+      - name: Update Docker Hub description
+        uses: peter-evans/dockerhub-description@v5
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: netinventors/office-attendance-bot
+          readme-filepath: ${{ runner.temp }}/dockerhub-readme.md
+          short-description: ${{ steps.short.outputs.value }}

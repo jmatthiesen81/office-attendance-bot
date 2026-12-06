@@ -402,7 +402,7 @@ Releases: Der Workflow `.github/workflows/release.yml` führt bei Pull Requests 
 git tag 1.0.0 && git push origin 1.0.0   # → Tags 1.0.0, 1.0, 1 und latest
 ```
 
-Vorabversionen wie `1.1.0-rc.1` bekommen nur ihren eigenen Tag, `0.x`-Versionen keinen Major-Tag. Das Image enthält SBOM und Build-Provenance. Nach dem ersten Release ist das Paket auf GitHub privat. Es muss einmalig unter *Package settings* → *Change visibility* auf **Public** gestellt werden. Für Docker Hub braucht das Repository die Actions-Secrets `DOCKERHUB_USERNAME` und `DOCKERHUB_TOKEN`, ein Access Token mit Lese- und Schreibrecht auf `netinventors/office-attendance-bot`.
+Vorabversionen wie `1.1.0-rc.1` bekommen nur ihren eigenen Tag, `0.x`-Versionen keinen Major-Tag. Das Image enthält SBOM und Build-Provenance. Nach dem ersten Release ist das Paket auf GitHub privat. Es muss einmalig unter *Package settings* → *Change visibility* auf **Public** gestellt werden. Für Docker Hub braucht das Repository die Actions-Secrets `DOCKERHUB_USERNAME` und `DOCKERHUB_TOKEN`, ein Access Token mit Lese- und Schreibrecht auf `netinventors/office-attendance-bot`. Die Beschreibung auf Docker Hub ist eine eigene, englische Vorlage in `.github/dockerhub/` (`README.md` und `short-description.txt`, höchstens 100 Zeichen). Der Workflow `dockerhub-description.yml` veröffentlicht sie bei jedem Push auf `canon`, der dieses Verzeichnis ändert, oder von Hand über *Run workflow*. Dafür braucht das Token den Scope Read/Write/Delete und Admin-Rechte am Repository.
 
 Neue Migrationen: Datei mit der nächsten freien Nummer anlegen, z. B. `internal/storage/migrations/0004_….sql`. Sie wird beim Start einmalig in einer Transaktion angewendet.
 
