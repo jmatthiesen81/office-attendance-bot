@@ -29,8 +29,8 @@ Go · Slack Socket Mode (no public endpoint needed) · SQLite · one container �
 | Tag            | Content                                                                      |
 | -------------- | ---------------------------------------------------------------------------- |
 | `1`            | Recommended. Latest 1.x release: fixes and new features, no breaking changes |
-| `1.3`          | Latest patch release of a minor version                                      |
-| `1.3.1`        | A fixed release                                                              |
+| `1.4`          | Latest patch release of a minor version                                      |
+| `1.4.0`        | A fixed release                                                              |
 | `latest`       | Latest release                                                               |
 | `edge`         | Latest untested state of the main branch, for test servers only              |
 | `sha-<commit>` | A specific commit of the main branch                                         |
