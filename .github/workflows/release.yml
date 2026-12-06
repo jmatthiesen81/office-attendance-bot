@@ -1,12 +1,17 @@
-# Builds the container image and publishes it to the GitHub Container Registry.
+# Builds the container image and publishes it to the GitHub Container Registry
+# and to Docker Hub (docker.io/netinventors/office-attendance-bot).
 #
 #   git tag 1.0.0 && git push origin 1.0.0
 #
-# publishes ghcr.io/jmatthiesen81/office-attendance-bot with the tags 1.0.0,
+# publishes ghcr.io/jmatthiesen81/office-attendance-bot and
+# netinventors/office-attendance-bot with the tags 1.0.0,
 # 1.0, 1 and latest (pre-releases such as 1.1.0-rc.1 only get their own tag).
 # Every push to the trunk branch canon publishes the untested state as edge
 # and sha-<commit>, e.g. for a test server (ADR 0004). Pull requests only run
 # the tests and a test build.
+#
+# Docker Hub needs the repository secrets DOCKERHUB_USERNAME and DOCKERHUB_TOKEN
+# (access token with read & write on the repository).
 name: release
 
 on:
@@ -23,6 +28,7 @@ permissions:
 
 env:
   IMAGE: ghcr.io/${{ github.repository }}
+  DOCKERHUB_IMAGE: docker.io/netinventors/office-attendance-bot
 
 jobs:
   test:
@@ -67,11 +73,20 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Log in to Docker Hub
+        if: github.event_name == 'push'
+        uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
       - name: Tags and labels
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ${{ env.IMAGE }}
+          images: |
+            ${{ env.IMAGE }}
+            ${{ env.DOCKERHUB_IMAGE }}
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
