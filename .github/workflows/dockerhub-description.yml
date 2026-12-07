@@ -2,7 +2,9 @@
 # from .github/dockerhub/ (README.md = full description, short-description.txt
 # = short description, max. 100 bytes).
 #
-# Needs the repository secrets DOCKERHUB_USERNAME and DOCKERHUB_TOKEN. Unlike
+# Inactive until the repository variable DOCKERHUB_ENABLED is "true" (the same
+# switch as the image push in release.yml). Needs the repository secrets
+# DOCKERHUB_USERNAME and DOCKERHUB_TOKEN. Unlike
 # pushing images, updating the description needs a token with the scope
 # read/write/delete and a user with admin rights on the repository.
 name: dockerhub-description
@@ -20,6 +22,7 @@ permissions:
 
 jobs:
   description:
+    if: vars.DOCKERHUB_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

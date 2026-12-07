@@ -2,8 +2,9 @@
   Docker Hub description of netinventors/office-attendance-bot.
 
   Published by .github/workflows/dockerhub-description.yml on every push to
-  canon that changes this directory. Docker Hub does not resolve relative
-  links, so use absolute URLs (GitHub links point to the canon branch).
+  canon that changes this directory, once the repository variable
+  DOCKERHUB_ENABLED is true. Docker Hub does not resolve relative links, so
+  use absolute URLs (GitHub links point to the canon branch).
   Limit: 25,000 bytes. The short description lives in short-description.txt
   (max. 100 bytes). Source of the content: README.md and docs/en/.
 -->
